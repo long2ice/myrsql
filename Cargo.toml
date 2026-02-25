@@ -1,0 +1,37 @@
+[package]
+name = "myrsql"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A high-performance async MySQL driver for Python"
+repository = "https://github.com/long2ice/myrsql"
+keywords = ["mysql", "async", "python", "pyo3", "database"]
+categories = ["database", "asynchronous"]
+
+[lib]
+name = "_myrsql"
+crate-type = ["cdylib"]
+
+[dependencies]
+# PyO3 for Python bindings
+pyo3 = { version = "0.23", features = ["extension-module"] }
+pyo3-async-runtimes = { version = "0.23", features = ["tokio-runtime"] }
+
+# Async runtime
+tokio = { version = "1.40", features = ["full"] }
+
+# MySQL async driver
+mysql_async = { version = "0.36", default-features = false, features = ["default-rustls"] }
+
+# Type conversions
+chrono = { version = "0.4" }
+rust_decimal = { version = "1.36" }
+
+# Utilities
+thiserror = "1.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true
