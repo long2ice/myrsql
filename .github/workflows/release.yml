@@ -9,7 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        target: [x86_64, aarch64]
+        include:
+          - target: x86_64
+            args: --release --out dist
+          - target: aarch64
+            args: --release --out dist --zig
     steps:
       - uses: actions/checkout@v4
 
@@ -17,7 +21,7 @@ jobs:
         with:
           target: ${{ matrix.target }}
           manylinux: auto
-          args: --release --out dist --find-interpreter
+          args: ${{ matrix.args }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -26,20 +30,17 @@ jobs:
 
   windows:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        target: [x86_64, x86]
     steps:
       - uses: actions/checkout@v4
 
       - uses: PyO3/maturin-action@v1
         with:
-          target: ${{ matrix.target }}
-          args: --release --out dist --find-interpreter
+          target: x86_64
+          args: --release --out dist
 
       - uses: actions/upload-artifact@v4
         with:
-          name: wheels-windows-${{ matrix.target }}
+          name: wheels-windows-x86_64
           path: dist
 
   macos:
@@ -53,7 +54,7 @@ jobs:
       - uses: PyO3/maturin-action@v1
         with:
           target: ${{ matrix.target }}
-          args: --release --out dist --find-interpreter
+          args: --release --out dist
 
       - uses: actions/upload-artifact@v4
         with:
