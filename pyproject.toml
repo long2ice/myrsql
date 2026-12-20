@@ -7,14 +7,14 @@ name = "myrsql"
 version = "0.1.0"
 description = "A high-performance async MySQL driver for Python, powered by Rust"
 readme = "README.md"
-license = { text = "MIT" }
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 authors = [{ name = "long2ice", email = "long2ice@gmail.com" }]
 requires-python = ">=3.9"
 keywords = ["mysql", "async", "asyncio", "database", "driver", "rust"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",

@@ -2,7 +2,7 @@
 name = "myrsql"
 version = "0.1.0"
 edition = "2021"
-license = "MIT"
+license-file = "LICENSE"
 description = "A high-performance async MySQL driver for Python"
 repository = "https://github.com/long2ice/myrsql"
 keywords = ["mysql", "async", "python", "pyo3", "database"]
