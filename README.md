@@ -3,7 +3,7 @@
 A high-performance async MySQL driver for Python, powered by Rust.
 
 [![PyPI version](https://badge.fury.io/py/myrsql.svg)](https://badge.fury.io/py/myrsql)
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/long2ice/myrsql/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/long2ice/myrsql/blob/main/LICENSE)
 
 ## Features
 
@@ -323,4 +323,4 @@ uv run ty check
 
 ## License
 
-MITNC-1.0 - see [LICENSE](LICENSE) for details.
+MITNC-1.1 - see [LICENSE](LICENSE) for details.

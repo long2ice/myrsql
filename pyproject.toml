@@ -7,7 +7,7 @@ name = "myrsql"
 version = "0.1.0"
 description = "A high-performance async MySQL driver for Python, powered by Rust"
 readme = "README.md"
-license = "LicenseRef-MITNC-1.0"
+license = "LicenseRef-MITNC-1.1"
 license-files = ["LICENSE"]
 authors = [{ name = "long2ice", email = "long2ice@gmail.com" }]
 requires-python = ">=3.9"
